@@ -1,0 +1,30 @@
+{
+  "name": "@scam-shield/extension",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Scam Shield standalone offline Manifest V3 Chrome extension",
+  "scripts": {
+    "build": "node build.mjs",
+    "package:store": "node build.mjs --store",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.5.1",
+    "@scam-shield/core": "0.1.0",
+    "@scam-shield/protocol": "0.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.305",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.25.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17"
+  }
+}

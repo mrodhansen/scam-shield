@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>scam-shield</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body class="w-popup overflow-x-hidden bg-oc-bg text-oc-text dark:bg-oc-dark-bg dark:text-oc-dark-text font-mono antialiased">
+    <header class="flex items-center justify-between gap-2 border-b border-oc-border dark:border-oc-dark-border bg-oc-panel dark:bg-oc-dark-panel px-3.5 py-2.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="status-dot" class="inline-block h-2 w-2 shrink-0 rounded-full bg-oc-idle dark:bg-oc-dark-idle"></span>
+        <h1 class="text-sm font-semibold tracking-tight text-oc-text dark:text-oc-dark-text">
+          scam-shield
+        </h1>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          id="btn-dashboard"
+          type="button"
+          class="rounded-sm border border-oc-borderActive dark:border-oc-dark-borderActive bg-oc-element dark:bg-oc-dark-element px-2 py-0.5 text-2xs font-medium text-oc-text dark:text-oc-dark-text hover:bg-oc-hover dark:hover:bg-oc-dark-hover cursor-pointer"
+        >
+          Dashboard
+        </button>
+        <button
+          id="btn-theme"
+          type="button"
+          class="rounded-sm border border-oc-border dark:border-oc-dark-border px-2 py-0.5 text-2xs text-oc-muted dark:text-oc-dark-muted hover:text-oc-text dark:hover:text-oc-dark-text transition-colors cursor-pointer"
+        >
+          Light
+        </button>
+      </div>
+    </header>
+
+    <div
+      id="models-banner"
+      class="hidden flex items-center justify-between gap-2 border-b border-oc-border dark:border-oc-dark-border bg-oc-attentionBg dark:bg-oc-dark-attentionBg px-3.5 py-2 text-2xs text-oc-attention dark:text-oc-dark-attention"
+    >
+      <span id="models-banner-text" class="truncate">Offline AI models missing</span>
+      <button
+        id="btn-setup-models"
+        type="button"
+        class="shrink-0 rounded-sm border border-oc-attention dark:border-oc-dark-attention px-2 py-0.5 text-2xs font-semibold text-oc-attention dark:text-oc-dark-attention hover:bg-oc-element dark:hover:bg-oc-dark-element cursor-pointer"
+      >
+        Setup
+      </button>
+    </div>
+
+    <main class="p-3 space-y-2.5">
+      <!-- Active Tab Card -->
+      <section class="rounded-sm border border-oc-border dark:border-oc-dark-border bg-oc-panel dark:bg-oc-dark-panel">
+        <div class="flex items-center justify-between gap-2 border-b border-oc-border dark:border-oc-dark-border px-3 py-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="tab-dot" class="inline-block h-2 w-2 shrink-0 rounded-full bg-oc-idle dark:bg-oc-dark-idle"></span>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-oc-text dark:text-oc-dark-text">
+              Active Tab
+            </span>
+          </div>
+          <span
+            id="tab-verdict"
+            class="text-2xs uppercase tracking-wider text-oc-muted dark:text-oc-dark-muted"
+          >
+            not scanned
+          </span>
+        </div>
+
+        <div class="p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div id="tab-host" class="truncate text-xs font-semibold text-oc-text dark:text-oc-dark-text">
+                —
+              </div>
+              <div id="tab-items-summary" class="mt-0.5 text-2xs text-oc-subtle dark:text-oc-dark-subtle"></div>
+            </div>
+            <div class="shrink-0 rounded-sm border border-oc-borderSubtle dark:border-oc-dark-borderSubtle bg-oc-bg dark:bg-oc-dark-bg px-2.5 py-1 text-right">
+              <div class="text-2xs uppercase tracking-wider text-oc-muted dark:text-oc-dark-muted">
+                Risk
+              </div>
+              <div
+                id="tab-score"
+                class="text-sm font-semibold tabular-nums text-oc-muted dark:text-oc-dark-muted"
+              >
+                —
+              </div>
+            </div>
+          </div>
+
+          <ul
+            id="tab-reasons"
+            class="hidden rounded-sm border border-oc-borderSubtle dark:border-oc-dark-borderSubtle bg-oc-bg dark:bg-oc-dark-bg px-2.5 py-2 space-y-1 text-2xs text-oc-subtle dark:text-oc-dark-subtle list-disc list-inside"
+          ></ul>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button
+              id="btn-rescan"
+              type="button"
+              class="rounded-sm border border-oc-borderActive dark:border-oc-dark-borderActive bg-oc-element dark:bg-oc-dark-element px-2 py-1 text-2xs font-medium text-oc-text dark:text-oc-dark-text hover:bg-oc-hover dark:hover:bg-oc-dark-hover cursor-pointer"
+            >
+              Re-scan
+            </button>
+            <button
+              id="btn-trust"
+              type="button"
+              class="rounded-sm border border-oc-border dark:border-oc-dark-border bg-oc-bg dark:bg-oc-dark-bg px-2 py-1 text-2xs text-oc-done dark:text-oc-dark-done hover:border-oc-borderActive dark:hover:border-oc-dark-borderActive disabled:opacity-40 cursor-pointer"
+            >
+              Trust
+            </button>
+            <button
+              id="btn-block"
+              type="button"
+              class="rounded-sm border border-oc-border dark:border-oc-dark-border bg-oc-bg dark:bg-oc-dark-bg px-2 py-1 text-2xs text-oc-error dark:text-oc-dark-error hover:border-oc-error dark:hover:border-oc-dark-error disabled:opacity-40 cursor-pointer"
+            >
+              Block
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offline Engine Card -->
+      <section class="rounded-sm border border-oc-border dark:border-oc-dark-border bg-oc-panel dark:bg-oc-dark-panel">
+        <div class="flex items-center justify-between gap-2 border-b border-oc-border dark:border-oc-dark-border px-3 py-1.5">
+          <span class="text-2xs font-semibold uppercase tracking-wider text-oc-text dark:text-oc-dark-text">
+            Offline AI
+          </span>
+          <div class="flex items-center gap-2">
+            <span id="threshold-label" class="text-2xs tabular-nums text-oc-accent dark:text-oc-dark-accent">
+              &ge; 65%
+            </span>
+            <button
+              id="btn-toggle-shield"
+              type="button"
+              class="rounded-sm border border-oc-border dark:border-oc-dark-border bg-oc-bg dark:bg-oc-dark-bg px-2 py-0.5 text-2xs text-oc-done dark:text-oc-dark-done hover:border-oc-borderActive dark:hover:border-oc-dark-borderActive cursor-pointer"
+            >
+              Active
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-2.5 text-2xs">
+          <div class="rounded-sm border border-oc-borderSubtle dark:border-oc-dark-borderSubtle bg-oc-bg dark:bg-oc-dark-bg px-2.5 py-1.5">
+            <div class="uppercase tracking-wider text-oc-muted dark:text-oc-dark-muted">Text AI</div>
+            <div id="text-model-state" class="mt-0.5 font-medium text-oc-subtle dark:text-oc-dark-subtle">
+              —
+            </div>
+          </div>
+          <div class="rounded-sm border border-oc-borderSubtle dark:border-oc-dark-borderSubtle bg-oc-bg dark:bg-oc-dark-bg px-2.5 py-1.5">
+            <div class="uppercase tracking-wider text-oc-muted dark:text-oc-dark-muted">Vision AI</div>
+            <div id="vision-model-state" class="mt-0.5 font-medium text-oc-subtle dark:text-oc-dark-subtle">
+              —
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="action-feedback" class="hidden rounded-sm border px-2.5 py-1.5 text-2xs"></div>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

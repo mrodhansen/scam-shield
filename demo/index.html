@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scam Shield — Offline Demo Test Hub</title>
+    <link rel="stylesheet" href="/tailwind.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 p-8 font-sans">
+    <main class="mx-auto max-w-3xl space-y-6">
+      <header class="space-y-2 border-b border-slate-800 pb-5">
+        <span class="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/40 px-3 py-1 text-xs font-semibold text-emerald-300">
+          100% Local Sandbox · Harmless Test Pages
+        </span>
+        <h1 class="text-3xl font-bold text-white">Scam Shield Demo Suite</h1>
+        <p class="text-sm text-slate-400">
+          Every page below is served strictly from 127.0.0.1 and performs no real network actions.
+          Open them with the Scam Shield desktop app and Chrome extension active to verify both
+          full-tab locking and per-item blocking.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <a
+          href="/safe-news.html"
+          class="block rounded-xl border border-slate-800 bg-slate-900 p-5 hover:border-emerald-500/50 space-y-2"
+        >
+          <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+            Per-item blocking
+          </span>
+          <h2 class="text-lg font-semibold text-white">Normal News Article</h2>
+          <p class="text-xs text-slate-400">
+            Page stays unlocked and readable. Only one deceptive Download ad banner and one
+            spoofed PayPal link are blocked in place.
+          </p>
+        </a>
+
+        <a
+          href="/fake-webmail-inbox.html"
+          class="block rounded-xl border border-slate-800 bg-slate-900 p-5 hover:border-amber-500/50 space-y-2"
+        >
+          <span class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+            Per-email blocking
+          </span>
+          <h2 class="text-lg font-semibold text-white">Simulated Webmail Inbox</h2>
+          <p class="text-xs text-slate-400">
+            Normal emails from friends stay readable; phishing emails (PayPal spoof, USPS fee,
+            CEO gift card) are covered with individual Unlock buttons.
+          </p>
+        </a>
+
+        <a
+          href="/fake-paypal-login.html"
+          class="block rounded-xl border border-slate-800 bg-slate-900 p-5 hover:border-red-500/50 space-y-2"
+        >
+          <span class="rounded-full bg-red-500/15 px-2.5 py-0.5 text-xs font-semibold text-red-300">
+            Full-tab center-button lock
+          </span>
+          <h2 class="text-lg font-semibold text-white">Fake PayPal Login Page</h2>
+          <p class="text-xs text-slate-400">
+            Impersonates a PayPal sign-in screen on the wrong domain. Triggers the full-tab shield
+            with a centered unlock button (and tests tamper resistance).
+          </p>
+        </a>
+
+        <a
+          href="/fake-virus-popup.html"
+          class="block rounded-xl border border-slate-800 bg-slate-900 p-5 hover:border-red-500/50 space-y-2"
+        >
+          <span class="rounded-full bg-red-500/15 px-2.5 py-0.5 text-xs font-semibold text-red-300">
+            Full-tab center-button lock
+          </span>
+          <h2 class="text-lg font-semibold text-white">Fake Red Virus Alert</h2>
+          <p class="text-xs text-slate-400">
+            Classic tech-support scareware screen with red alert banners, toll-free number, and
+            browser lock language. Also triggers SigLIP 2 visual detection.
+          </p>
+        </a>
+
+        <a
+          href="/hidden-code-scam.html"
+          class="block rounded-xl border border-slate-800 bg-slate-900 p-5 hover:border-red-500/50 space-y-2 sm:col-span-2"
+        >
+          <span class="rounded-full bg-red-500/15 px-2.5 py-0.5 text-xs font-semibold text-red-300">
+            Hidden code &amp; button inspection
+          </span>
+          <h2 class="text-lg font-semibold text-white">Clean-Looking Hidden-Code Trap</h2>
+          <p class="text-xs text-slate-400">
+            Looks like a calm white document preview with no scare text, yet hides a clipboard
+            PowerShell button, a Telegram exfiltration script, an invisible autofill password trap,
+            and a "Cancel" button pointing to an .exe download. Click "Show page anyway" to test
+            the bottom-right Re-block icon, or "Close this tab" right beneath it.
+          </p>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

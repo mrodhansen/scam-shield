@@ -1,0 +1,28 @@
+{
+  "name": "scam-shield",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Standalone offline Chrome extension for fast local System 1 scam detection and blocking",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @scam-shield/protocol && npm run build -w @scam-shield/core",
+    "build:extension": "npm run build:packages && npm run build -w @scam-shield/extension",
+    "build": "npm run build:packages && npm run build -w @scam-shield/extension",
+    "package:store": "npm run build:packages && npm run package:store -w @scam-shield/extension",
+    "typecheck": "npm run typecheck -w @scam-shield/protocol && npm run typecheck -w @scam-shield/core && npm run typecheck -w @scam-shield/extension",
+    "test": "npm run test -w @scam-shield/protocol && npm run test -w @scam-shield/core && npm run test -w @scam-shield/extension",
+    "download-models": "node scripts/download-models.mjs",
+    "generate-prototypes": "node scripts/generate-vision-prototypes.mjs",
+    "demo": "node demo/server.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

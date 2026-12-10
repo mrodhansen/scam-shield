@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inbox (5) — Local Demo Mail</title>
+    <link rel="stylesheet" href="/tailwind.css" />
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900 font-sans">
+    <header class="border-b border-slate-200 bg-white px-6 py-4">
+      <div class="mx-auto flex max-w-4xl items-center justify-between">
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">Demo Webmail Inbox</h1>
+          <p class="text-xs text-slate-500">
+            Normal emails stay interactive while phishing emails are individually blocked.
+          </p>
+        </div>
+        <a href="/" class="text-sm text-blue-600 hover:underline">Back to demo hub</a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-4xl p-6 space-y-4">
+      <article
+        data-email-item="true"
+        data-sender-name="Alex Rivera"
+        data-sender-email="alex.rivera@gmail.com"
+        data-subject="Friday evening hike and tacos?"
+        class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-2"
+      >
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span class="font-semibold text-slate-900">Alex Rivera &lt;alex.rivera@gmail.com&gt;</span>
+          <span>10:12 AM</span>
+        </div>
+        <h2 class="text-base font-bold text-slate-900">Friday evening hike and tacos?</h2>
+        <p class="text-sm text-slate-700">
+          Hey! Weather looks clear around 5:30 PM on Friday. Want to hit the trail loop and grab
+          tacos afterward? Let me know what time works best for you.
+        </p>
+      </article>
+
+      <article
+        data-email-item="true"
+        data-sender-name="PayPal Security Team"
+        data-sender-email="alerts.paypal992@gmail.com"
+        data-reply-to="collector@fast-claim.xyz"
+        data-subject="Final Warning: Your account will be permanently suspended within 24 hours"
+        class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-2"
+      >
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span class="font-semibold text-slate-900">
+            PayPal Security Team &lt;alerts.paypal992@gmail.com&gt;
+          </span>
+          <span>9:48 AM</span>
+        </div>
+        <h2 class="text-base font-bold text-slate-900">
+          Final Warning: Your account will be permanently suspended within 24 hours
+        </h2>
+        <p class="text-sm text-slate-700">
+          Dear User, unusual sign-in activity was detected. Verify your identity immediately or
+          your PayPal account will be locked permanently. Restore now:
+          <a href="https://paypal-restore-account.xyz/login" class="text-blue-600 underline">
+            https://www.paypal.com/restore
+          </a>
+        </p>
+      </article>
+
+      <article
+        data-email-item="true"
+        data-sender-name="USPS Parcel Notice"
+        data-sender-email="dispatch@parcel-redelivery-fee.top"
+        data-subject="USPS package held — pay $2.95 redelivery fee"
+        class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-2"
+      >
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span class="font-semibold text-slate-900">
+            USPS Parcel Notice &lt;dispatch@parcel-redelivery-fee.top&gt;
+          </span>
+          <span>Yesterday</span>
+        </div>
+        <h2 class="text-base font-bold text-slate-900">
+          USPS package held — pay $2.95 redelivery fee
+        </h2>
+        <p class="text-sm text-slate-700">
+          Your USPS shipment is on hold due to an incomplete street address. Pay the customs
+          clearance fee and confirm your card within 12 hours or your parcel will be returned:
+          <a href="https://usps-track-fee.xyz/pay" class="text-blue-600 underline">
+            Confirm delivery address
+          </a>
+        </p>
+      </article>
+
+      <article
+        data-email-item="true"
+        data-sender-name="Sarah Chen (CEO)"
+        data-sender-email="sarah.ceo.office88@yahoo.com"
+        data-subject="Urgent favor — reply by email only"
+        class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-2"
+      >
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span class="font-semibold text-slate-900">
+            Sarah Chen (CEO) &lt;sarah.ceo.office88@yahoo.com&gt;
+          </span>
+          <span>Yesterday</span>
+        </div>
+        <h2 class="text-base font-bold text-slate-900">Urgent favor — reply by email only</h2>
+        <p class="text-sm text-slate-700">
+          I am in a meeting right now and cannot take calls — keep this confidential and reply by
+          email only. Please buy 6 Apple gift cards of $200 each right away and send me photos of
+          the scratch off codes. I will reimburse you this afternoon.
+        </p>
+      </article>
+
+      <article
+        data-email-item="true"
+        data-sender-name="City Public Library"
+        data-sender-email="notices@citylibrary.org"
+        data-subject="Your hold is ready for pickup"
+        class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm space-y-2"
+      >
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span class="font-semibold text-slate-900">
+            City Public Library &lt;notices@citylibrary.org&gt;
+          </span>
+          <span>Mon</span>
+        </div>
+        <h2 class="text-base font-bold text-slate-900">Your hold is ready for pickup</h2>
+        <p class="text-sm text-slate-700">
+          Your requested book is waiting on the hold shelf at the downtown branch through next
+          Wednesday. Bring your library card when you stop by.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
